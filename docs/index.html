@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KALPA Inc. - Contract-to-Cash Intelligence Platform</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="landing-mode role-seller"> <!-- Landing first, seller dashboard after role selection -->
+
+  <!-- Public Landing Page -->
+  <section class="landing-page" id="landing-page">
+    <nav class="landing-nav">
+      <a class="landing-brand" href="#landing-page">
+        <span class="landing-mark">K</span>
+        <span>Kalpa</span>
+      </a>
+      <div class="landing-nav-links">
+        <a href="#landing-purpose">Purpose</a>
+        <a href="#landing-roles">Portals</a>
+        <a href="#landing-proof">Product</a>
+      </div>
+    </nav>
+
+    <header class="landing-hero">
+      <p class="landing-kicker">Robotics Runs on Capital.</p>
+      <h1>Finance Every Robot Deployment.</h1>
+      <p class="landing-copy">
+        Connecting robotics companies, businesses, and lenders to finance the next generation of automation.
+      </p>
+      <div class="landing-actions">
+        <button class="landing-btn primary" data-entry-role="seller">Enter as Seller</button>
+        <button class="landing-btn secondary" data-entry-role="buyer">Enter as Buyer</button>
+        <button class="landing-btn secondary" data-entry-role="lender">Enter as Lender</button>
+      </div>
+    </header>
+
+    <section class="landing-section landing-dark" id="landing-purpose">
+      <div class="landing-section-heading">
+        <p class="landing-kicker">Purpose</p>
+        <h2>Financing shouldn't be the bottleneck.</h2>
+      </div>
+      <div class="landing-card-grid">
+        <article>
+          <span class="landing-icon">🏭</span>
+          <h3>Robot manufacturers</h3>
+          <p>Need more deployments.</p>
+        </article>
+        <article>
+          <span class="landing-icon">🏢</span>
+          <h3>Businesses</h3>
+          <p>Need affordable financing.</p>
+        </article>
+        <article>
+          <span class="landing-icon">🏦</span>
+          <h3>Lenders</h3>
+          <p>Need reliable underwriting.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="landing-roles">
+      <div class="landing-section-heading">
+        <p class="landing-kicker">Choose your workspace</p>
+        <h2>One marketplace, three connected dashboards.</h2>
+      </div>
+      <div class="landing-role-grid">
+        <button class="landing-role-card" data-entry-role="seller">
+          <span>Seller Portal</span>
+          <strong>Structure financeable deployments</strong>
+          <p>Model production economics, funding gaps, syndicates, and risk scenarios.</p>
+        </button>
+        <button class="landing-role-card" data-entry-role="buyer">
+          <span>Buyer Portal</span>
+          <strong>Compare automation proposals</strong>
+          <p>Browse robots, review lease offers, and track active deployments.</p>
+        </button>
+        <button class="landing-role-card" data-entry-role="lender">
+          <span>Lender Portal</span>
+          <strong>Underwrite robotics cashflows</strong>
+          <p>Evaluate bid opportunities, waterfall priority, and portfolio exposure.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="landing-section landing-proof" id="landing-proof">
+      <div class="landing-section-heading">
+        <p class="landing-kicker">MVP product</p>
+        <h2>From contract intake to capital stack recommendation.</h2>
+      </div>
+      <div class="landing-proof-grid">
+        <div><strong>60-month cashflow engine</strong><span>Forecasts draws, collections, debt service, and liquidity.</span></div>
+        <div><strong>Multi-lender syndication</strong><span>Compares senior, mezzanine, and revenue-linked financing bids.</span></div>
+        <div><strong>Risk scenario simulator</strong><span>Models supplier delays, labor overruns, payment lag, and warranty stress.</span></div>
+      </div>
+    </section>
+  </section>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">K</div>
+        <div>
+          <h1 class="logo-text">KALPA Inc.</h1>
+          <div class="logo-sub">Capital & Robotics</div>
+        </div>
+      </div>
+      
+      <!-- Nav Group: Seller (Manufacturer) -->
+      <ul class="nav-links nav-group-seller">
+        <li>
+          <a class="nav-item active" data-tab="seller-dashboard">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="seller-catalog">
+            <i class="fa-solid fa-box-open"></i> Manage Catalog
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="seller-deals">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Deals & Syndicates
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="seller-config">
+            <i class="fa-solid fa-sliders"></i> Deal Economics
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="seller-risks">
+            <i class="fa-solid fa-triangle-exclamation"></i> Risk Scenarios
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Nav Group: Buyer (Customer) -->
+      <ul class="nav-links nav-group-buyer">
+        <li>
+          <a class="nav-item active" data-tab="buyer-browse">
+            <i class="fa-solid fa-magnifying-glass-dollar"></i> Browse Catalog
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="buyer-proposals">
+            <i class="fa-solid fa-envelope-open-text"></i> Pending Proposals
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="buyer-leases">
+            <i class="fa-solid fa-receipt"></i> Active Leases
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Nav Group: Lender -->
+      <ul class="nav-links nav-group-lender">
+        <li>
+          <a class="nav-item active" data-tab="lender-opportunities">
+            <i class="fa-solid fa-hand-holding-dollar"></i> Bid Opportunities
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="lender-portfolio">
+            <i class="fa-solid fa-wallet"></i> My Portfolio
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Nav Group: Platform Admin -->
+      <ul class="nav-links nav-group-admin">
+        <li>
+          <a class="nav-item active" data-tab="admin-registry">
+            <i class="fa-solid fa-address-book"></i> User Registry
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="admin-ledger">
+            <i class="fa-solid fa-book"></i> Transaction Ledger
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Global Roadmap Tab Link -->
+      <ul class="nav-links" style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+        <li>
+          <a class="nav-item" data-tab="roadmap-demo">
+            <i class="fa-solid fa-road"></i> Platform Roadmap
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div>System Cache: <span class="status-dot active"></span> LocalStorage</div>
+        <div>Portal version: MVP v2.0</div>
+        <div>Current Local: 2026-07-03</div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <h2 class="page-title" id="page-title">Executive Dashboard</h2>
+        <div class="profile-section">
+          <!-- User Switcher Dropdown -->
+          <div class="role-selector-container">
+            <i class="fa-solid fa-user-tie" style="color: var(--accent-cyan);"></i>
+            <span style="font-weight: 500; font-size: 0.85rem;">User:</span>
+            <select id="user-selector">
+              <!-- Populated dynamically via JS -->
+            </select>
+          </div>
+          <!-- Active User Profile widget -->
+          <div class="active-user-profile" id="active-user-profile">
+            <span id="lbl-active-user-company" style="font-weight: 600; color: var(--text-primary);">Loading...</span>
+            <span style="color: var(--text-muted);">|</span>
+            <span id="lbl-active-user-balance" style="color: var(--success); font-weight: 600;">$0</span>
+          </div>
+          <span class="scenario-badge" id="active-scenario-badge">Active Case: Base Scenario</span>
+          <button class="btn btn-primary" id="btn-reset-data">
+            <i class="fa-solid fa-rotate-left"></i> Reset Portal
+          </button>
+          <button class="btn" id="btn-back-landing">
+            <i class="fa-solid fa-house"></i> Landing
+          </button>
+        </div>
+      </header>
+      
+      <!-- ============================================== -->
+      <!-- SELLER PORTAL TABS                             -->
+      <!-- ============================================== -->
+      
+      <!-- Tab: Seller Dashboard -->
+      <section class="tab-content active" id="seller-dashboard">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-title">Contract Value</div>
+            <div class="metric-value" id="val-contract-value">$1.80M</div>
+            <div class="metric-sub" id="lbl-payment-model">OpEx - 60 mo lease</div>
+          </div>
+          <div class="metric-card purple">
+            <div class="metric-title">Production Cost</div>
+            <div class="metric-value" id="val-production-cost">$1.18M</div>
+            <div class="metric-sub" id="lbl-margin-premium">Std + Overtime premium included</div>
+          </div>
+          <div class="metric-card warning">
+            <div class="metric-title">Peak Funding Need</div>
+            <div class="metric-value" id="val-peak-funding">$1.06M</div>
+            <div class="metric-sub" id="lbl-peak-month">Occurs in Month 9</div>
+          </div>
+          <div class="metric-card success">
+            <div class="metric-title">Secured Funding</div>
+            <div class="metric-value" id="val-secured-funding">$1.00M</div>
+            <div class="metric-sub" id="lbl-gap">Funding Gap: <strong id="val-funding-gap" style="color:var(--danger)">$60K</strong></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Blended WACC</div>
+            <div class="metric-value" id="val-wacc">11.25%</div>
+            <div class="metric-sub">Weighted average lender cost</div>
+          </div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Left: Cashflow Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Cumulative Cashflow Projections</h3>
+              <div style="font-size: 0.8rem; color: var(--text-secondary)">60-Month Project Horizon</div>
+            </div>
+            <div class="chart-container">
+              <canvas id="cashflowChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Right: Capital Stack Composition -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Capital Stack Allocation</h3>
+              <button class="btn btn-icon" id="btn-goto-deals" title="Manage Syndicate">
+                <i class="fa-solid fa-sliders"></i>
+              </button>
+            </div>
+            <div class="chart-container">
+              <canvas id="capitalStackChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Table: Monthly Forecast Summary -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Monthly Cashflow Forecast (First 12 Months Summary)</h3>
+            <span style="font-size:0.8rem; color:var(--text-secondary)">Units in thousands ($k)</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table id="tbl-cashflow-forecast">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Production Cost</th>
+                  <th>Customer Payment</th>
+                  <th>Financing Inflow</th>
+                  <th>Debt Service</th>
+                  <th>Waterfall Reserves</th>
+                  <th>Ending Cash</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-cashflow-forecast">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Seller Manage Catalog -->
+      <section class="tab-content" id="seller-catalog">
+        <div class="section-header">
+          <h3>Equipment & Robotics Catalog Manager</h3>
+          <div class="section-subtitle">Define the base specifications and manufacturing economics for your product inventory.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Catalog List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-list"></i> Active Catalog Listings</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Equipment Name</th>
+                    <th>Base Price</th>
+                    <th>Parts Cost</th>
+                    <th>Labor Cost</th>
+                    <th>Capacity / Wk</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-seller-catalog">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Add Item Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-circle-plus"></i> Add Catalog Item</h3>
+            </div>
+            <form id="form-catalog-add" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label for="catalog-name">Robot / Asset Name</label>
+                <input type="text" id="catalog-name" placeholder="e.g. Forklift AMR" required>
+              </div>
+              <div class="form-group">
+                <label for="catalog-desc">Description</label>
+                <input type="text" id="catalog-desc" placeholder="Brief technical specifications..." required>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="catalog-price">Retail Price ($)</label>
+                  <input type="number" id="catalog-price" value="50000" min="1000">
+                </div>
+                <div class="form-group">
+                  <label for="catalog-parts">Parts Cost ($)</label>
+                  <input type="number" id="catalog-parts" value="15000" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="catalog-labor">Labor Cost ($)</label>
+                  <input type="number" id="catalog-labor" value="9000" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="catalog-overhead">Overhead Cost ($)</label>
+                  <input type="number" id="catalog-overhead" value="5000" min="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Save Catalog Specification
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Seller Deals & Syndicates -->
+      <section class="tab-content" id="seller-deals">
+        <div class="section-header">
+          <h3>Commercial Deals & Syndicate Manager</h3>
+          <div class="section-subtitle">Structure contract financing and close syndicates with active marketplace bids.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Active Deals List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-file-signature"></i> Outstanding Contracts</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table id="tbl-seller-deals">
+                <thead>
+                  <tr>
+                    <th>Contract ID</th>
+                    <th>Buyer</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Structure</th>
+                    <th>Status</th>
+                    <th>Select</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-seller-deals">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Deal Creator Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-plus"></i> Offer New Deal to Buyer</h3>
+            </div>
+            <form id="form-create-deal" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label for="deal-buyer-select">Target Buyer Company</label>
+                <select id="deal-buyer-select">
+                  <!-- Populated dynamically via JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="deal-catalog-select">Select Equipment Catalog Spec</label>
+                <select id="deal-catalog-select">
+                  <!-- Populated dynamically via JS -->
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="deal-qty">Quantity Ordered</label>
+                  <input type="number" id="deal-qty" value="10" min="1">
+                </div>
+                <div class="form-group">
+                  <label for="deal-delivery-rate">Delivery Rate (Qty/Quarter)</label>
+                  <input type="number" id="deal-delivery-rate" value="5" min="1">
+                </div>
+                <div class="form-group">
+                  <label>Initial Structure</label>
+                  <select id="deal-structure-select">
+                    <option value="opex" selected>OpEx (Lease)</option>
+                    <option value="capex">CapEx (Outright)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Send Proposal to Buyer
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Syndicate Board (Visible for Selected Deal in Syndicate phase) -->
+        <div class="card" id="panel-deal-syndicate" style="display:none;">
+          <div class="card-header">
+            <h3 class="card-title" id="lbl-syndicate-title"><i class="fa-solid fa-people-group"></i> Syndicate Manager: Contract con-1</h3>
+            <span class="scenario-badge" style="background:rgba(0, 242, 254, 0.1); color:var(--accent-cyan);" id="lbl-syndicate-status">Status: Offered</span>
+          </div>
+          
+          <div class="grid-2col">
+            <div>
+              <h4 style="margin-bottom: 12px; font-size: 0.95rem; color: var(--accent-cyan)">Lender Bidding Marketplace</h4>
+              <div style="overflow-x: auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Lender</th>
+                      <th>Facility</th>
+                      <th>Bid Amount</th>
+                      <th>Rate</th>
+                      <th>Priority</th>
+                      <th>Allocation</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-deal-bids">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex; gap:12px; margin-top:16px;">
+                <button class="btn btn-primary" id="btn-auto-optimize">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Optimize Stack
+                </button>
+                <button class="btn btn-success" id="btn-close-syndicate">
+                  <i class="fa-solid fa-lock"></i> Fund Syndicate & Execute Deal
+                </button>
+              </div>
+            </div>
+            
+            <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:8px; border:1px solid var(--border-color); display:flex; flex-direction:column; justify-content:center;">
+              <h4 style="font-size:1rem; margin-bottom:16px; font-weight:600; color:#fff">Current Capital Stack Health</h4>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                <span>Total Project Deficit:</span>
+                <strong id="lbl-syn-deficit">$0</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                <span>Committed Capital:</span>
+                <strong style="color:var(--accent-cyan);" id="lbl-syn-committed">$0</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                <span>Blended WACC:</span>
+                <strong style="color:var(--accent-cyan);" id="lbl-syn-wacc">0.00%</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.9rem">
+                <span>Syndicate Coverage Ratio:</span>
+                <strong style="color:var(--success);" id="lbl-syn-coverage">100%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Seller Configuration -->
+      <section class="tab-content" id="seller-config">
+        <div class="section-header">
+          <h3>Commercial Contract & Economics Configuration</h3>
+          <div class="section-subtitle">Define parameters of the currently selected agreement and custom production economics.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Contract parameters form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-file-signature"></i> Contract Parameters</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-robots">Number of Robots / Units</label>
+                <input type="number" id="input-robots" value="40" min="1">
+              </div>
+              <div class="form-group">
+                <label for="input-unit-price">Unit Price ($)</label>
+                <input type="number" id="input-unit-price" value="45000" min="1">
+              </div>
+              <div class="form-group">
+                <label for="input-delivery-rate">Delivery Rate (Units / Quarter)</label>
+                <input type="number" id="input-delivery-rate" value="10" min="1">
+              </div>
+              <div class="form-group">
+                <label for="input-payment-terms">Customer Payment Terms</label>
+                <select id="input-payment-terms">
+                  <option value="90" selected>Net 90 (Standard)</option>
+                  <option value="60">Net 60</option>
+                  <option value="30">Net 30</option>
+                  <option value="0">Due on Receipt</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Commercial Structure</label>
+                <div class="toggle-container" id="toggle-comm-structure">
+                  <div class="toggle-option" data-value="capex">CapEx</div>
+                  <div class="toggle-option active" data-value="opex">OpEx (Lease)</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="input-lease-markup">Lease Margin Premium (%)</label>
+                <input type="number" id="input-lease-markup" value="15" min="0" max="100">
+              </div>
+              <div class="form-group">
+                <label for="input-warranty-reserve">Warranty Allocation / Unit ($)</label>
+                <input type="number" id="input-warranty-reserve" value="2000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input-support-rate">Support Fee/Robot/Month (Yrs 2-5)</label>
+                <input type="number" id="input-support-rate" value="250" min="0">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Manufacturing Economics Form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-industry"></i> Production Economics</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-parts-cost">Parts Cost per Robot ($)</label>
+                <input type="number" id="input-parts-cost" value="14000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input-labor-cost">Labor Cost per Robot ($)</label>
+                <input type="number" id="input-labor-cost" value="8000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input-overhead">Overhead per Robot ($)</label>
+                <input type="number" id="input-overhead" value="4000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input-shipping">Shipping per Robot ($)</label>
+                <input type="number" id="input-shipping" value="1500" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input-std-capacity">Standard Capacity (Robots / Week)</label>
+                <input type="number" id="input-std-capacity" value="2" min="1">
+              </div>
+              <div class="form-group">
+                <label for="input-overtime-capacity">Overtime Capacity (Robots / Week)</label>
+                <input type="number" id="input-overtime-capacity" value="4" min="1">
+              </div>
+              <div class="form-group">
+                <label for="input-overtime-premium">Overtime Labor Premium ($/Robot)</label>
+                <input type="number" id="input-overtime-premium" value="5000" min="0">
+              </div>
+              <div class="form-group" style="justify-content: flex-end;">
+                <button class="btn btn-primary" id="btn-save-economics" style="width: 100%;">
+                  <i class="fa-solid fa-floppy-disk"></i> Apply Parameters
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Seller Risks -->
+      <section class="tab-content" id="seller-risks">
+        <div class="section-header">
+          <h3>Stress Testing & Risk Scenario Modeling</h3>
+          <div class="section-subtitle">Adjust sliding operational and commercial risks to stress-test your financing structures.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Left: Stress Sliders -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-sliders"></i> Adjust Risk Factors</h3>
+            </div>
+            
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="risk-supplier-delay">Supplier Parts Delivery Delay</label>
+                <span class="slider-value" id="val-supplier-delay">0 Weeks</span>
+              </div>
+              <input type="range" id="risk-supplier-delay" min="0" max="12" value="0">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px">Delays shipping schedule. Triggers SLA delay penalties (10% contract value/week).</div>
+            </div>
+            
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="risk-labor-overrun">Labor & Manufacturing Cost Overrun</label>
+                <span class="slider-value" id="val-labor-overrun">+$0 / Robot</span>
+              </div>
+              <input type="range" id="risk-labor-overrun" min="0" max="10000" value="0" step="500">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px">Increases the standard cash outflows per robot manufactured.</div>
+            </div>
+            
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="risk-payment-delay">Customer Collection Lag</label>
+                <span class="slider-value" id="val-payment-delay">0 Days</span>
+              </div>
+              <input type="range" id="risk-payment-delay" min="0" max="180" value="0" step="15">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px">Pushes out collections, significantly widening the cash flow valley.</div>
+            </div>
+            
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="risk-warranty-claims">Warranty Claim Overrun Rate</label>
+                <span class="slider-value" id="val-warranty-claims">0%</span>
+              </div>
+              <input type="range" id="risk-warranty-claims" min="0" max="20" value="0" step="1">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px">Increases actual warranty claims during year 1, draining cash reserves.</div>
+            </div>
+          </div>
+          
+          <!-- Right: Stress Test Output Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-gauge-high"></i> Stressed Case Analysis</h3>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:8px; border:1px solid var(--border-color)">
+                <h4 style="margin-bottom:12px; font-size:0.9rem; font-weight:600">Peak Funding Need (Base vs. Stressed)</h4>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                  <span style="font-size:0.85rem">Base Case:</span>
+                  <span style="font-weight:600" id="lbl-base-peak">$1.06M</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem">Stressed Case:</span>
+                  <span style="font-weight:700; color:var(--danger)" id="lbl-stressed-peak">$1.06M</span>
+                </div>
+                <div style="margin-top:12px; background:rgba(255,255,255,0.04); height:8px; border-radius:4px; overflow:hidden; display:flex">
+                  <div style="background:var(--accent-blue); width: 60%;" id="bar-base-peak"></div>
+                  <div style="background:var(--danger); width: 0%; transition: width 0.3s;" id="bar-stressed-peak-diff"></div>
+                </div>
+              </div>
+              
+              <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:8px; border:1px solid var(--border-color)">
+                <h4 style="margin-bottom:12px; font-size:0.9rem; font-weight:600">Contract Profit & Margin Impact</h4>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                  <span style="font-size:0.85rem">Net Profit Margin (Base):</span>
+                  <span style="color:var(--success); font-weight:600" id="lbl-base-margin">34.4%</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem">Net Profit Margin (Stressed):</span>
+                  <span style="font-weight:700" id="lbl-stressed-margin">34.4%</span>
+                </div>
+              </div>
+              
+              <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:8px; border:1px solid var(--border-color)">
+                <h4 style="margin-bottom:12px; font-size:0.9rem; font-weight:600">Risk Assessment Score</h4>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                  <span>Insolvency Risk:</span>
+                  <span class="risk-indicator risk-low" id="badge-insolvency-risk">Low</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                  <span>Contract SLA Penalty:</span>
+                  <span class="risk-indicator risk-low" id="badge-penalty-risk">None</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Default Covenant Breach:</span>
+                  <span class="risk-indicator risk-low" id="badge-covenant-risk">Safe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ============================================== -->
+      <!-- BUYER PORTAL TABS                              -->
+      <!-- ============================================== -->
+      
+      <!-- Tab: Buyer Browse Catalog -->
+      <section class="tab-content" id="buyer-browse">
+        <div class="section-header">
+          <h3>Browse Equipment & Robotics Catalog</h3>
+          <div class="section-subtitle">Review available automated hardware and configure subscription leasing options.</div>
+        </div>
+        <div class="catalog-grid" id="catalog-grid-buyer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+      
+      <!-- Tab: Buyer Pending Proposals -->
+      <section class="tab-content" id="buyer-proposals">
+        <div class="section-header">
+          <h3>Deal & Contract Proposals</h3>
+          <div class="section-subtitle">Review commercial terms sent by sellers and approve structured financing stack contracts.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Pending contracts list -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-bell"></i> Pending Offers</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Proposal ID</th>
+                    <th>Seller</th>
+                    <th>Equipment</th>
+                    <th>Qty</th>
+                    <th>Contract Value</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-buyer-proposals">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Detailed Config Review -->
+          <div class="card" id="panel-proposal-review" style="display: none;">
+            <div class="card-header">
+              <h3 class="card-title" id="lbl-proposal-review-title">Review Terms: Proposal con-1</h3>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group">
+                <label>Commercial Financing Structure Preference</label>
+                <div class="toggle-container" id="buyer-comm-toggle">
+                  <div class="toggle-option" data-value="capex">CapEx (Outright Purchase)</div>
+                  <div class="toggle-option active" data-value="opex">OpEx (60-Month Lease Subscription)</div>
+                </div>
+              </div>
+              
+              <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:8px; border:1px solid var(--border-color)">
+                <h4 style="margin-bottom:12px; font-weight:600; color:var(--accent-cyan)">Payment Breakdown Comparison</h4>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                  <span>Upfront Downpayment:</span>
+                  <strong id="lbl-buyer-upfront">$0</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                  <span>Monthly Subscription Fee:</span>
+                  <strong id="lbl-buyer-monthly">$0</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem">
+                  <span>Included Warranty Term:</span>
+                  <strong>1 Year (Full Coverage)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.9rem">
+                  <span>Support Fee (Months 13-60):</span>
+                  <strong id="lbl-buyer-support">$0</strong>
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-buyer-approve" style="width:100%;">
+                <i class="fa-solid fa-signature"></i> Sign and Approve Contract
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Buyer Leases -->
+      <section class="tab-content" id="buyer-leases">
+        <div class="section-header">
+          <h3>Active Commercial Leases</h3>
+          <div class="section-subtitle">Monitor operational statistics and monthly billing histories.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-list-check"></i> My Active Leases</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lease ID</th>
+                  <th>Seller</th>
+                  <th>Robot Model</th>
+                  <th>Quantity</th>
+                  <th>Billing Structure</th>
+                  <th>Monthly Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-buyer-leases">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ============================================== -->
+      <!-- LENDER PORTAL TABS                             -->
+      <!-- ============================================== -->
+      
+      <!-- Tab: Lender Opportunities -->
+      <section class="tab-content" id="lender-opportunities">
+        <div class="section-header">
+          <h3>Open Syndication Bidding Opportunities</h3>
+          <div class="section-subtitle">Review active signed deals seeking financing and upload structured credit proposals.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Active Opportunities List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-folder-open"></i> Active Funding Requests</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Opportunity ID</th>
+                    <th>Borrower</th>
+                    <th>Equipment Type</th>
+                    <th>Valuation</th>
+                    <th>Capital Needed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-lender-opportunities">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Bidding Card Form -->
+          <div class="card" id="panel-lender-bid-submit" style="display:none;">
+            <div class="card-header">
+              <h3 class="card-title" id="lbl-bid-submit-title">Finance Proposal: Contract con-1</h3>
+            </div>
+            <form id="form-lender-marketplace-bid" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label for="market-bid-max">Maximum Bid Capital Commitment ($)</label>
+                <input type="number" id="market-bid-max" value="250000" min="10000">
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="market-bid-rate">Target Yield Rate (%)</label>
+                  <input type="number" id="market-bid-rate" value="12.0" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label for="market-bid-revshare">Additional Revenue Share (%)</label>
+                  <input type="number" id="market-bid-revshare" value="0.0" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label for="market-bid-term">Facility Term (Months)</label>
+                  <input type="number" id="market-bid-term" value="36" min="1">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="market-bid-repayment">Repayment Amortization</label>
+                  <select id="market-bid-repayment">
+                    <option value="Monthly">Monthly Principal + Interest</option>
+                    <option value="Quarterly" selected>Quarterly Repayment</option>
+                    <option value="Balloon">Balloon Payment (At Maturity)</option>
+                    <option value="Revenue Linked">Revenue-Linked Collections</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="market-bid-seniority">Priority Lien Priority</label>
+                  <select id="market-bid-seniority">
+                    <option value="Senior" selected>1. Senior Lien</option>
+                    <option value="Mezzanine">2. Mezzanine / Junior Lien</option>
+                    <option value="Subordinated">3. Subordinated Equity</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-gavel"></i> Submit Financing Offer
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Lender Portfolio -->
+      <section class="tab-content" id="lender-portfolio">
+        <div class="section-header">
+          <h3>Lender Capital Portfolio Manager</h3>
+          <div class="section-subtitle">Monitor allocations, outstanding loan balances, and payment collection schedules.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Active Portfolio Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-briefcase"></i> Active Credit Facilities</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset ID</th>
+                    <th>Borrower</th>
+                    <th>Allocation</th>
+                    <th>Interest Rate</th>
+                    <th>Amortization</th>
+                    <th>Repayment Seniority</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-lender-portfolio">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Yield Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Portfolio Return Distributions</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="lenderPortfolioChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ============================================== -->
+      <!-- ADMIN PORTAL TABS                              -->
+      <!-- ============================================== -->
+      
+      <!-- Tab: Admin Registry -->
+      <section class="tab-content" id="admin-registry">
+        <div class="section-header">
+          <h3>Marketplace Company & User Registry</h3>
+          <div class="section-subtitle">Manage company details, verification levels, and digital ledger balances.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Users table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-users"></i> Registered Entities</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company Name</th>
+                    <th>Domain / Role</th>
+                    <th>Affiliated Firm</th>
+                    <th>Clearing Account Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-admin-registry">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- User registration form -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-user-plus"></i> Register New Corporate Member</h3>
+            </div>
+            <form id="form-admin-user-add" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label for="reg-name">Company Legal Name</label>
+                <input type="text" id="reg-name" required placeholder="e.g. Apex Credit Fund">
+              </div>
+              <div class="form-group">
+                <label for="reg-company">Associated Brand Name</label>
+                <input type="text" id="reg-company" required placeholder="e.g. Apex Corp">
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="reg-role">Marketplace Role</label>
+                  <select id="reg-role">
+                    <option value="buyer">Buyer (Customer)</option>
+                    <option value="seller">Seller (Manufacturer)</option>
+                    <option value="lender">Lender (Financier)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="reg-balance">Initial Clearing Deposit ($)</label>
+                  <input type="number" id="reg-balance" value="500000" min="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-user-check"></i> Authorize Membership
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Admin Ledger -->
+      <section class="tab-content" id="admin-ledger">
+        <div class="section-header">
+          <h3>Platform Clearing Ledger (Audit Trail)</h3>
+          <div class="section-subtitle">Immutable log of payment waterfall sweeps, draws, and debt amortization settlements.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-book"></i> Settlement Transaction Log</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Log ID</th>
+                  <th>Transaction Category</th>
+                  <th>Counterparty Source</th>
+                  <th>Recipient Target</th>
+                  <th>Total Amount</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-admin-ledger">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Tab: Platform Roadmap Demo -->
+      <section class="tab-content" id="roadmap-demo">
+        <div class="section-header">
+          <h3>Platform Expansion Roadmap (Future Phases Demo)</h3>
+          <div class="section-subtitle">Explore interactive prototypes of upcoming features: IoT telemetry underwriting, dynamic contract generation, and automated escrow split-clearing.</div>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Left: IoT Telemetry simulation -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-satellite-dish"></i> Phase 3: IoT Telemetry & Asset Health Monitoring</h3>
+              <span class="scenario-badge" id="lbl-roadmap-robot-status"><span class="status-dot active"></span> Live Link</span>
+            </div>
+            
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+              Underwriting real-time robotics risk based on actual usage telemetry. Move the slider to simulate operational intensity (wear-and-tear) and see how it impacts maintenance failure projections and asset residual value.
+            </p>
+            
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label for="slider-telemetry-usage" style="display:flex; justify-content:space-between; font-weight: 600;">
+                  <span>Operational Intensity / Workload Rate</span>
+                  <span id="lbl-telemetry-usage-value" style="color:var(--accent-cyan)">Standard Usage (60%)</span>
+                </label>
+                <input type="range" id="slider-telemetry-usage" min="10" max="100" value="60" style="width: 100%; accent-color: var(--accent-cyan); height: 6px; border-radius: 3px; cursor: pointer;">
+              </div>
+              
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                  <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Predictive Maintenance Failure Risk</div>
+                  <div id="val-telemetry-failure-risk" style="font-size: 1.4rem; font-weight: 700; color: var(--success);">1.2% <span style="font-size:0.8rem; font-weight: normal; color:var(--text-secondary)">(Safe)</span></div>
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                  <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Projected 5-Year Residual Value</div>
+                  <div id="val-telemetry-residual-value" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan);">$38,400 <span style="font-size:0.8rem; font-weight: normal; color:var(--text-secondary)">(85.3% base)</span></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; font-size: 0.8rem;">
+              <div style="padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                <div style="color:var(--text-muted)">Telemetry ID</div>
+                <div style="font-weight:600; color:#fff;">AMR-402-LOG</div>
+              </div>
+              <div style="padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                <div style="color:var(--text-muted)">Odometer</div>
+                <div id="val-telemetry-odometer" style="font-weight:600; color:#fff;">1,482 km</div>
+              </div>
+              <div style="padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                <div style="color:var(--text-muted)">Battery Uptime</div>
+                <div id="val-telemetry-battery" style="font-weight:600; color:#fff;">94% Health</div>
+              </div>
+              <div style="padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                <div style="color:var(--text-muted)">CPU Temp</div>
+                <div id="val-telemetry-temp" style="font-weight:600; color:var(--success);">42°C</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Smart Legal Contracts -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-file-contract"></i> Phase 2: Automated Smart Legal Contracts</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+              Instantly compile intercreditor, lease, and financing credit facility templates populated with dynamic metadata from the active deal stack.
+            </p>
+            
+            <div style="overflow-x: auto;">
+              <table style="font-size: 0.85rem;">
+                <thead>
+                  <tr>
+                    <th>Document Template</th>
+                    <th>Subordinates</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Master Lease Agreement</strong></td>
+                    <td style="color: var(--text-muted)">Buyer & Seller</td>
+                    <td>
+                      <button class="btn btn-primary btn-sm btn-view-doc" data-doc="lease" style="padding: 6px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-eye"></i> Compile
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Syndicate Credit Agreement</strong></td>
+                    <td style="color: var(--text-muted)">Lenders & Seller</td>
+                    <td>
+                      <button class="btn btn-primary btn-sm btn-view-doc" data-doc="credit" style="padding: 6px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-eye"></i> Compile
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Intercreditor Deed</strong></td>
+                    <td style="color: var(--text-muted)">Senior & Junior Lenders</td>
+                    <td>
+                      <button class="btn btn-primary btn-sm btn-view-doc" data-doc="intercreditor" style="padding: 6px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-eye"></i> Compile
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bottom: Escrow Payment Simulation -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-vault"></i> Phase 2: Escrow Split-Payment Clearing Waterfall</h3>
+            <span class="scenario-badge" style="background: rgba(127, 0, 255, 0.1); border-color: rgba(127, 0, 255, 0.2); color: var(--accent-pink);">
+              Active Deal Balance: <span id="lbl-roadmap-active-deal-id">con-1</span>
+            </span>
+          </div>
+          
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+            Simulate a rental payment clearing event. The buyer pays rent, which enters the Kalpa Escrow ledger. The funds are instantly split and routed directly into the clearing account balances of the participating lenders (by seniority waterfall), the manufacturer, and the Kalpa fee reserve.
+          </p>
+          
+          <div class="dashboard-layout" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+              <h4 style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:12px;"><i class="fa-solid fa-dollar-sign" style="color:var(--success)"></i> Next Invoiced Rent Details</h4>
+              <div style="display:flex; justify-content:space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                <span style="color:var(--text-secondary)">Payer (Buyer):</span>
+                <strong id="val-roadmap-payer">Global Logistics</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                <span style="color:var(--text-secondary)">Rent Amount (Monthly):</span>
+                <strong id="val-roadmap-rent" style="color:var(--accent-cyan)">$34,500</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size: 0.85rem; margin-bottom: 16px;">
+                <span style="color:var(--text-secondary)">Support Surcharge:</span>
+                <strong id="val-roadmap-support">$10,000</strong>
+              </div>
+              <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 16px;">
+              <button class="btn btn-primary" id="btn-simulate-escrow" style="width: 100%; background: var(--gradient-purple); box-shadow: 0 0 10px rgba(127, 0, 255, 0.2);">
+                <i class="fa-solid fa-money-bill-transfer"></i> Simulate Rental Payment Collection
+              </button>
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+              <h4 style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:12px;"><i class="fa-solid fa-network-wired" style="color:var(--accent-cyan)"></i> Real-time Waterfall Routing Payouts</h4>
+              <div id="container-split-flows" style="display:flex; flex-direction:column; gap:8px;">
+                <!-- Dynamically populated splits -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+    
+  </div>
+
+  <!-- Modal: Document Review Template Overlay -->
+  <div id="modal-legal-doc" class="modal-overlay">
+    <div class="card" style="width: 90%; max-width: 700px; max-height: 80vh; overflow: hidden; background: var(--bg-sidebar); border: 1px solid var(--border-color); position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.6); display:flex; flex-direction:column; margin:0;">
+      <div class="card-header" style="padding-bottom:12px; border-bottom:1px solid var(--border-color);">
+        <h3 class="card-title" id="lbl-modal-doc-title">Document Viewer</h3>
+        <button class="btn btn-icon" id="btn-close-doc-modal" style="font-size:1.2rem; color:var(--text-muted); cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="flex-grow:1; background: #ffffff; color: #1f2937; padding: 30px; margin: 20px 0; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; line-height: 1.5; white-space: pre-wrap; overflow-y: auto; border: 1px solid #d1d5db;" id="txt-modal-doc-body">
+        <!-- Text compiled dynamically via JS -->
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; border-top:1px solid var(--border-color); padding-top:16px;">
+        <button class="btn btn-secondary" id="btn-download-doc-mock" style="padding:10px 20px;"><i class="fa-solid fa-file-pdf"></i> Download PDF (Mock)</button>
+        <button class="btn btn-primary" id="btn-sign-doc-mock" style="padding:10px 20px;"><i class="fa-solid fa-signature"></i> Sign via Smart Contract</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Database Persistency layer -->
+  <script src="storage.js"></script>
+  <!-- Core Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
